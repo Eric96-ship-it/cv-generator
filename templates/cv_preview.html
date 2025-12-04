@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        .cv-preview {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            padding: 20px 15px;
+        }
+        .text-center {
+            text-align: center;
+        }
+        .mb-4 {
+            margin-bottom: 1.5rem;
+        }
+        .section-header {
+            border-bottom: 2px solid #000;
+            padding-bottom: 8px;
+            margin-bottom: 15px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 3px;
+        }
+        .personal-details {
+            margin: 5px 0;
+        }
+        .mb-3 {
+            margin-bottom: 1rem;
+        }
+        .mb-2 {
+            margin-bottom: 0.8rem;
+        }
+        strong {
+            font-weight: bold;
+        }
+        .role-title {
+            font-weight: bold;
+            margin: 10px 0 5px 0;
+            text-decoration: underline;
+        }
+        ul {
+            padding-left: 18px;
+        }
+        li {
+            margin-bottom: 3px;
+        }
+        .referee-gap {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="cv-preview">
+        <!-- Header with reduced spacing -->
+        <div class="text-center mb-4">
+            <h1>{{ cv.personal_info.full_name or "Your Name" }}</h1>
+            <div class="personal-details" style="color: #7f8c8d;">
+                {% if cv.personal_info.email %}{{ cv.personal_info.email }} • {% endif %}
+                {% if cv.personal_info.phone %}{{ cv.personal_info.phone }} • {% endif %}
+                {% if cv.personal_info.location %}{{ cv.personal_info.location }}{% endif %}
+            </div>
+        </div>
+
+        <!-- Professional Summary -->
+        {% if cv.summary %}
+        <div class="mb-4">
+            <div class="section-header">PROFESSIONAL SUMMARY</div>
+            <p style="text-align: justify;">{{ cv.summary }}</p>
+        </div>
+        {% endif %}
+
+        <!-- Work Experience -->
+        {% if cv.experience %}
+        <div class="mb-4">
+            <div class="section-header">WORK EXPERIENCE</div>
+            {% for exp in cv.experience %}
+            <div class="mb-3">
+                <div style="display: flex; justify-content: space-between;">
+                    <strong>{{ exp.company or "Company" }}</strong>
+                    <span style="color: #7f8c8d;">
+                        {% if exp.start_date or exp.end_date %}
+                            ({{ exp.start_date or "" }} - {{ exp.end_date or "" }})
+                        {% endif %}
+                    </span>
+                </div>
+                <div><em>{{ exp.title or "Position" }}</em></div>
+                {% if exp.roles %}
+                    <div class="role-title">Roles & Responsibilities</div>
+                    <ul>
+                        {% for role in exp.roles.split('\n') %}
+                            {% if role.strip() %}
+                            <li>{{ role.strip() }}</li>
+                            {% endif %}
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- Education -->
+        {% if cv.education %}
+        <div class="mb-4">
+            <div class="section-header">EDUCATION</div>
+            {% for edu in cv.education %}
+            <div class="mb-3">
+                <div style="display: flex; justify-content: space-between;">
+                    <strong>{{ edu.institution or "Institution" }}</strong>
+                    <span style="color: #7f8c8d;">
+                        {% if edu.duration %}
+                            {% if '-' in edu.duration or 'to' in edu.duration.lower() %}
+                                ({{ edu.duration }})
+                            {% else %}
+                                {{ edu.duration }}
+                            {% endif %}
+                        {% endif %}
+                    </span>
+                </div>
+                <div><em>{{ edu.degree or "Degree" }}</em></div>
+                {% if edu.description %}
+                <p style="margin: 5px 0;">{{ edu.description }}</p>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- Skills -->
+        {% if cv.skills %}
+        <div class="mb-4">
+            <div class="section-header">ADDITIONAL SKILLS</div>
+            <ul>
+                {% for skill in cv.skills %}
+                <li>{{ skill }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+
+        <!-- Referees -->
+        {% if cv.referees %}
+        <div class="mb-4">
+            <div class="section-header">REFEREES</div>
+            {% for ref in cv.referees %}
+            <div class="mb-3 referee-gap">
+                <strong>{{ ref.name or "Name" }}</strong>
+                {% if ref.position %}
+                <div>{{ ref.position }}{% if ref.company %} at {{ ref.company }}{% endif %}</div>
+                {% endif %}
+                {% if ref.contact %}
+                <div style="color: #7f8c8d;">{{ ref.contact }}</div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>

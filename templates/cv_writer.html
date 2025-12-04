@@ -1,0 +1,549 @@
+{% extends "base.html" %}
+
+{% block title %}CV Writer - CV Generator Pro{% endblock %}
+
+{% block content %}
+<div class="container-fluid vh-100">
+    <div class="row h-100">
+        <!-- Left Side - CV Writing Form -->
+        <div class="col-md-6 bg-light p-4" style="overflow-y: auto;">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="text-primary">✍️ CV Writer</h2>
+                <div>
+                    <button id="saveBtn" class="btn btn-success">
+                        <i class="fas fa-save"></i> Save CV
+                    </button>
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">
+                        <i class="fas fa-tachometer-alt"></i> Dashboard
+                    </a>
+                </div>
+            </div>
+
+            <form id="cvForm">
+                <!-- CV Title -->
+                <div class="mb-4">
+                    <label class="form-label fw-bold">CV Title</label>
+                    <input type="text" class="form-control" id="cvTitle" value="My Professional CV">
+                </div>
+
+                <!-- Personal Details -->
+                <div class="card mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">👤 Personal Details</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Full Name *</label>
+                                <input type="text" class="form-control" name="full_name" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Email *</label>
+                                <input type="email" class="form-control" name="email" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Phone</label>
+                                <input type="tel" class="form-control" name="phone">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Address</label>
+                                <input type="text" class="form-control" name="address">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">LinkedIn</label>
+                                <input type="url" class="form-control" name="linkedin">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">GitHub</label>
+                                <input type="url" class="form-control" name="github">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Career Summary -->
+                <div class="card mb-4">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0">📝 Career Summary</h5>
+                    </div>
+                    <div class="card-body">
+                        <textarea class="form-control" name="career_summary" rows="4" placeholder="Brief overview of your career objectives, key achievements, and professional background..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Education Background -->
+                <div class="card mb-4">
+                    <div class="card-header bg-info text-white d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">🎓 Education Background</h5>
+                        <button type="button" class="btn btn-light btn-sm" onclick="addEducation()">
+                            <i class="fas fa-plus"></i> Add
+                        </button>
+                    </div>
+                    <div class="card-body" id="education-container">
+                        <div class="education-item border p-3 mb-3 rounded">
+                            <div class="row">
+                                <div class="col-md-6 mb-2">
+                                    <label class="form-label">Institution *</label>
+                                    <input type="text" class="form-control" name="education[0][institution]" required>
+                                </div>
+                                <div class="col-md-6 mb-2">
+                                    <label class="form-label">Degree *</label>
+                                    <input type="text" class="form-control" name="education[0][degree]" required>
+                                </div>
+                                <div class="col-md-6 mb-2">
+                                    <label class="form-label">Year</label>
+                                    <input type="text" class="form-control" name="education[0][year]">
+                                </div>
+                                <div class="col-md-6 mb-2">
+                                    <label class="form-label">Location</label>
+                                    <input type="text" class="form-control" name="education[0][location]">
+                                </div>
+                                <div class="col-12">
+                                    <button type="button" class="btn btn-sm btn-danger" onclick="removeItem(this)">Remove</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Work Experience -->
+                <div class="card mb-4">
+                    <div class="card-header bg-warning text-dark d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">💼 Work Experience</h5>
+                        <button type="button" class="btn btn-light btn-sm" onclick="addExperience()">
+                            <i class="fas fa-plus"></i> Add
+                        </button>
+                    </div>
+                    <div class="card-body" id="experience-container">
+                        <div class="experience-item border p-3 mb-3 rounded">
+                            <div class="row">
+                                <div class="col-md-6 mb-2">
+                                    <label class="form-label">Company *</label>
+                                    <input type="text" class="form-control" name="experience[0][company]" required>
+                                </div>
+                                <div class="col-md-6 mb-2">
+                                    <label class="form-label">Position *</label>
+                                    <input type="text" class="form-control" name="experience[0][position]" required>
+                                </div>
+                                <div class="col-md-6 mb-2">
+                                    <label class="form-label">Duration</label>
+                                    <input type="text" class="form-control" name="experience[0][duration]">
+                                </div>
+                                <div class="col-md-6 mb-2">
+                                    <label class="form-label">Location</label>
+                                    <input type="text" class="form-control" name="experience[0][location]">
+                                </div>
+                                <div class="col-12 mb-2">
+                                    <label class="form-label">Description</label>
+                                    <textarea class="form-control" name="experience[0][description]" rows="3"></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <button type="button" class="btn btn-sm btn-danger" onclick="removeItem(this)">Remove</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Professional Qualifications -->
+                <div class="card mb-4">
+                    <div class="card-header bg-secondary text-white d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">🏆 Professional Qualifications</h5>
+                        <button type="button" class="btn btn-light btn-sm" onclick="addQualification()">
+                            <i class="fas fa-plus"></i> Add
+                        </button>
+                    </div>
+                    <div class="card-body" id="qualifications-container">
+                        <div class="qualification-item border p-3 mb-3 rounded">
+                            <div class="row">
+                                <div class="col-md-6 mb-2">
+                                    <label class="form-label">Qualification *</label>
+                                    <input type="text" class="form-control" name="qualifications[0][name]" required>
+                                </div>
+                                <div class="col-md-6 mb-2">
+                                    <label class="form-label">Issuing Organization</label>
+                                    <input type="text" class="form-control" name="qualifications[0][organization]">
+                                </div>
+                                <div class="col-md-6 mb-2">
+                                    <label class="form-label">Year Obtained</label>
+                                    <input type="text" class="form-control" name="qualifications[0][year]">
+                                </div>
+                                <div class="col-12">
+                                    <button type="button" class="btn btn-sm btn-danger" onclick="removeItem(this)">Remove</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skills and Attributes -->
+                <div class="card mb-4">
+                    <div class="card-header bg-dark text-white">
+                        <h5 class="mb-0">🛠️ Skills and Attributes</h5>
+                    </div>
+                    <div class="card-body">
+                        <textarea class="form-control" name="skills" rows="3" placeholder="Enter skills separated by commas (e.g., Python, JavaScript, Project Management, Leadership...)"></textarea>
+                    </div>
+                </div>
+
+                <!-- Referees -->
+                <div class="card mb-4">
+                    <div class="card-header bg-danger text-white d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">📞 Referees</h5>
+                        <button type="button" class="btn btn-light btn-sm" onclick="addReferee()">
+                            <i class="fas fa-plus"></i> Add
+                        </button>
+                    </div>
+                    <div class="card-body" id="referees-container">
+                        <div class="referee-item border p-3 mb-3 rounded">
+                            <div class="row">
+                                <div class="col-md-6 mb-2">
+                                    <label class="form-label">Name *</label>
+                                    <input type="text" class="form-control" name="referees[0][name]" required>
+                                </div>
+                                <div class="col-md-6 mb-2">
+                                    <label class="form-label">Position</label>
+                                    <input type="text" class="form-control" name="referees[0][position]">
+                                </div>
+                                <div class="col-md-6 mb-2">
+                                    <label class="form-label">Company</label>
+                                    <input type="text" class="form-control" name="referees[0][company]">
+                                </div>
+                                <div class="col-md-6 mb-2">
+                                    <label class="form-label">Phone</label>
+                                    <input type="tel" class="form-control" name="referees[0][phone]">
+                                </div>
+                                <div class="col-md-6 mb-2">
+                                    <label class="form-label">Email</label>
+                                    <input type="email" class="form-control" name="referees[0][email]">
+                                </div>
+                                <div class="col-12">
+                                    <button type="button" class="btn btn-sm btn-danger" onclick="removeItem(this)">Remove</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- Right Side - Real-time Preview -->
+        <div class="col-md-6 bg-white p-4" style="overflow-y: auto;">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="text-success">👁️ Live Preview</h2>
+                <button id="refreshPreview" class="btn btn-outline-primary btn-sm">
+                    <i class="fas fa-sync-alt"></i> Refresh
+                </button>
+            </div>
+            <div id="preview-container" class="border rounded p-4 bg-light">
+                <div class="text-center text-muted">
+                    <i class="fas fa-file-alt fa-3x mb-3"></i>
+                    <h4>Your CV Preview Will Appear Here</h4>
+                    <p>Start filling the form to see real-time preview</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+let educationCount = 1;
+let experienceCount = 1;
+let qualificationCount = 1;
+let refereeCount = 1;
+
+// Add Education
+function addEducation() {
+    const container = document.getElementById('education-container');
+    const newItem = document.createElement('div');
+    newItem.className = 'education-item border p-3 mb-3 rounded';
+    newItem.innerHTML = `
+        <div class="row">
+            <div class="col-md-6 mb-2">
+                <label class="form-label">Institution *</label>
+                <input type="text" class="form-control" name="education[${educationCount}][institution]" required>
+            </div>
+            <div class="col-md-6 mb-2">
+                <label class="form-label">Degree *</label>
+                <input type="text" class="form-control" name="education[${educationCount}][degree]" required>
+            </div>
+            <div class="col-md-6 mb-2">
+                <label class="form-label">Year</label>
+                <input type="text" class="form-control" name="education[${educationCount}][year]">
+            </div>
+            <div class="col-md-6 mb-2">
+                <label class="form-label">Location</label>
+                <input type="text" class="form-control" name="education[${educationCount}][location]">
+            </div>
+            <div class="col-12">
+                <button type="button" class="btn btn-sm btn-danger" onclick="removeItem(this)">Remove</button>
+            </div>
+        </div>
+    `;
+    container.appendChild(newItem);
+    educationCount++;
+    attachInputListeners();
+}
+
+// Add Experience
+function addExperience() {
+    const container = document.getElementById('experience-container');
+    const newItem = document.createElement('div');
+    newItem.className = 'experience-item border p-3 mb-3 rounded';
+    newItem.innerHTML = `
+        <div class="row">
+            <div class="col-md-6 mb-2">
+                <label class="form-label">Company *</label>
+                <input type="text" class="form-control" name="experience[${experienceCount}][company]" required>
+            </div>
+            <div class="col-md-6 mb-2">
+                <label class="form-label">Position *</label>
+                <input type="text" class="form-control" name="experience[${experienceCount}][position]" required>
+            </div>
+            <div class="col-md-6 mb-2">
+                <label class="form-label">Duration</label>
+                <input type="text" class="form-control" name="experience[${experienceCount}][duration]">
+            </div>
+            <div class="col-md-6 mb-2">
+                <label class="form-label">Location</label>
+                <input type="text" class="form-control" name="experience[${experienceCount}][location]">
+            </div>
+            <div class="col-12 mb-2">
+                <label class="form-label">Description</label>
+                <textarea class="form-control" name="experience[${experienceCount}][description]" rows="3"></textarea>
+            </div>
+            <div class="col-12">
+                <button type="button" class="btn btn-sm btn-danger" onclick="removeItem(this)">Remove</button>
+            </div>
+        </div>
+    `;
+    container.appendChild(newItem);
+    experienceCount++;
+    attachInputListeners();
+}
+
+// Add Qualification
+function addQualification() {
+    const container = document.getElementById('qualifications-container');
+    const newItem = document.createElement('div');
+    newItem.className = 'qualification-item border p-3 mb-3 rounded';
+    newItem.innerHTML = `
+        <div class="row">
+            <div class="col-md-6 mb-2">
+                <label class="form-label">Qualification *</label>
+                <input type="text" class="form-control" name="qualifications[${qualificationCount}][name]" required>
+            </div>
+            <div class="col-md-6 mb-2">
+                <label class="form-label">Issuing Organization</label>
+                <input type="text" class="form-control" name="qualifications[${qualificationCount}][organization]">
+            </div>
+            <div class="col-md-6 mb-2">
+                <label class="form-label">Year Obtained</label>
+                <input type="text" class="form-control" name="qualifications[${qualificationCount}][year]">
+            </div>
+            <div class="col-12">
+                <button type="button" class="btn btn-sm btn-danger" onclick="removeItem(this)">Remove</button>
+            </div>
+        </div>
+    `;
+    container.appendChild(newItem);
+    qualificationCount++;
+    attachInputListeners();
+}
+
+// Add Referee
+function addReferee() {
+    const container = document.getElementById('referees-container');
+    const newItem = document.createElement('div');
+    newItem.className = 'referee-item border p-3 mb-3 rounded';
+    newItem.innerHTML = `
+        <div class="row">
+            <div class="col-md-6 mb-2">
+                <label class="form-label">Name *</label>
+                <input type="text" class="form-control" name="referees[${refereeCount}][name]" required>
+            </div>
+            <div class="col-md-6 mb-2">
+                <label class="form-label">Position</label>
+                <input type="text" class="form-control" name="referees[${refereeCount}][position]">
+            </div>
+            <div class="col-md-6 mb-2">
+                <label class="form-label">Company</label>
+                <input type="text" class="form-control" name="referees[${refereeCount}][company]">
+            </div>
+            <div class="col-md-6 mb-2">
+                <label class="form-label">Phone</label>
+                <input type="tel" class="form-control" name="referees[${refereeCount}][phone]">
+            </div>
+            <div class="col-md-6 mb-2">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-control" name="referees[${refereeCount}][email]">
+            </div>
+            <div class="col-12">
+                <button type="button" class="btn btn-sm btn-danger" onclick="removeItem(this)">Remove</button>
+            </div>
+        </div>
+    `;
+    container.appendChild(newItem);
+    refereeCount++;
+    attachInputListeners();
+}
+
+// Remove item
+function removeItem(button) {
+    button.closest('.education-item, .experience-item, .qualification-item, .referee-item').remove();
+    updatePreview();
+}
+
+// Attach input listeners for real-time preview
+function attachInputListeners() {
+    const inputs = document.querySelectorAll('#cvForm input, #cvForm textarea');
+    inputs.forEach(input => {
+        input.addEventListener('input', updatePreview);
+    });
+}
+
+// Update preview
+function updatePreview() {
+    const formData = new FormData(document.getElementById('cvForm'));
+    const data = {
+        title: document.getElementById('cvTitle').value,
+        full_name: formData.get('full_name') || '',
+        email: formData.get('email') || '',
+        phone: formData.get('phone') || '',
+        address: formData.get('address') || '',
+        linkedin: formData.get('linkedin') || '',
+        github: formData.get('github') || '',
+        career_summary: formData.get('career_summary') || '',
+        education: getDynamicData('education'),
+        experience: getDynamicData('experience'),
+        qualifications: getDynamicData('qualifications'),
+        skills: formData.get('skills') ? formData.get('skills').split(',').map(s => s.trim()).filter(s => s) : [],
+        referees: getDynamicData('referees')
+    };
+
+    fetch('/preview-cv', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(data)
+    })
+    .then(response => response.json())
+    .then(result => {
+        if (result.success) {
+            document.getElementById('preview-container').innerHTML = result.html;
+        }
+    })
+    .catch(error => {
+        console.error('Error updating preview:', error);
+    });
+}
+
+// Get dynamic form data
+function getDynamicData(type) {
+    const items = [];
+    let i = 0;
+    while (true) {
+        const baseName = `${type}[${i}]`;
+        const firstInput = document.querySelector(`[name="${baseName}[${getFirstField(type)}]"]`);
+        if (!firstInput) break;
+        
+        const item = {};
+        const fields = getFieldsForType(type);
+        fields.forEach(field => {
+            const input = document.querySelector(`[name="${baseName}[${field}]"]`);
+            if (input) item[field] = input.value;
+        });
+        
+        if (item[getFirstField(type)]) { // Only add if primary field is filled
+            items.push(item);
+        }
+        i++;
+    }
+    return items;
+}
+
+function getFirstField(type) {
+    const fieldMap = {
+        education: 'institution',
+        experience: 'company',
+        qualifications: 'name',
+        referees: 'name'
+    };
+    return fieldMap[type];
+}
+
+function getFieldsForType(type) {
+    const fieldMap = {
+        education: ['institution', 'degree', 'year', 'location'],
+        experience: ['company', 'position', 'duration', 'location', 'description'],
+        qualifications: ['name', 'organization', 'year'],
+        referees: ['name', 'position', 'company', 'phone', 'email']
+    };
+    return fieldMap[type];
+}
+
+// Save CV
+document.getElementById('saveBtn').addEventListener('click', function() {
+    const formData = new FormData(document.getElementById('cvForm'));
+    const data = {
+        title: document.getElementById('cvTitle').value,
+        full_name: formData.get('full_name') || '',
+        email: formData.get('email') || '',
+        phone: formData.get('phone') || '',
+        address: formData.get('address') || '',
+        linkedin: formData.get('linkedin') || '',
+        github: formData.get('github') || '',
+        career_summary: formData.get('career_summary') || '',
+        education: getDynamicData('education'),
+        experience: getDynamicData('experience'),
+        qualifications: getDynamicData('qualifications'),
+        skills: formData.get('skills') ? formData.get('skills').split(',').map(s => s.trim()).filter(s => s) : [],
+        referees: getDynamicData('referees')
+    };
+
+    fetch('/save-cv', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(data)
+    })
+    .then(response => response.json())
+    .then(result => {
+        if (result.success) {
+            alert('CV saved successfully!');
+            window.location.href = '/dashboard';
+        } else {
+            alert('Error saving CV: ' + result.error);
+        }
+    });
+});
+
+// Refresh preview button
+document.getElementById('refreshPreview').addEventListener('click', updatePreview);
+
+// Initialize
+document.addEventListener('DOMContentLoaded', function() {
+    attachInputListeners();
+    // Auto-update preview every 2 seconds
+    setInterval(updatePreview, 2000);
+});
+</script>
+
+<style>
+.section-card {
+    border-left: 4px solid #007bff;
+}
+.card-header h5 {
+    margin: 0;
+}
+.vh-100 {
+    height: 100vh;
+}
+</style>
+{% endblock %}

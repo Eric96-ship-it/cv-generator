@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional CV Builder</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --primary-light: #4895ef;
+            --secondary: #3a0ca3;
+            --accent: #f72585;
+            --success: #4cc9f0;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+            --border-radius: 12px;
+            --shadow: 0 10px 30px rgba(0,0,0,0.08);
+            --transition: all 0.3s ease;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.5;
+            color: var(--dark);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin: 10px 0 30px;
+            text-align: center;
+            font-weight: 600;
+        }
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .form-section, .preview-section {
+            background: #fff;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 30px;
+            transition: var(--transition);
+        }
+        .form-section {
+            flex: 1 1 400px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        .preview-section {
+            flex: 1 1 700px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            overflow: auto;
+            position: relative;
+        }
+        .form-section::-webkit-scrollbar {
+            width: 8px;
+        }
+        .form-section::-webkit-scrollbar-track {
+            background: var(--light-gray);
+            border-radius: 10px;
+        }
+        .form-section::-webkit-scrollbar-thumb {
+            background: var(--primary-light);
+            border-radius: 10px;
+        }
+        .form-section::-webkit-scrollbar-thumb:hover {
+            background: var(--primary);
+        }
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--secondary);
+            font-size: 0.95rem;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 5px;
+            border: 2px solid var(--light-gray);
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: 'Inter', sans-serif;
+            transition: var(--transition);
+        }
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+        }
+        .form-section h3 {
+            color: var(--secondary);
+            margin: 25px 0 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--light-gray);
+            font-weight: 600;
+            font-size: 1.3rem;
+        }
+        button {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 20px;
+            cursor: pointer;
+            margin-bottom: 10px;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        button:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .remove-btn {
+            background: var(--accent);
+            padding: 8px 12px;
+            font-size: 0.85rem;
+        }
+        .remove-btn:hover {
+            background: #d9046a;
+        }
+        .stats {
+            background: var(--light);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            border: 2px solid var(--light-gray);
+            text-align: center;
+            margin-top: 25px;
+        }
+        .stats p {
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--secondary);
+        }
+        .stats span {
+            color: var(--primary);
+        }
+        hr {
+            border: 0;
+            border-top: 2px dashed var(--light-gray);
+            margin: 25px 0;
+        }
+        /* CV PREVIEW STYLES */
+        .preview-wrapper {
+            background: #fff;
+            width: 794px; /* A4 width in px at 96dpi */
+            min-height: 1123px; /* A4 height in px at 96dpi */
+            padding: 96px; /* 1 inch = 96px */
+            box-shadow: var(--shadow);
+            border-radius: 8px;
+            position: relative;
+            transition: var(--transition);
+            overflow: hidden;
+        }
+        .cv-content {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        .cv-content p, .cv-content li, .cv-content span, .cv-content div {
+            letter-spacing: 0.01px;
+        }
+        .cv-header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+        }
+        .cv-header h2 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 700;
+            color: #000;
+            font-family: 'Playfair Display', serif;
+        }
+        .cv-header h3 {
+            margin: 6px 0;
+            font-size: 18px;
+            font-weight: 500;
+            color: #000;
+            border: none;
+            padding: 0;
+        }
+        .cv-header .details-line {
+            font-size: 14px;
+            color: #000;
+            margin-top: 6px;
+        }
+        .cv-section {
+            margin-bottom: 12px;
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+        .cv-section h3 {
+            font-size: 16px;
+            border-bottom: 2px solid #000;
+            padding-bottom: 4px;
+            margin-bottom: 8px;
+            color: #000;
+            font-weight: 600;
+        }
+        .cv-item {
+            margin-bottom: 10px;
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+        .cv-item-header {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+            color: #000;
+        }
+        .cv-item-subtitle {
+            font-style: italic;
+            color: #000;
+            margin: 2px 0;
+            word-wrap: break-word;
+            hyphens: auto;
+        }
+        .cv-item-description {
+            margin-top: 4px;
+            word-wrap: break-word;
+            hyphens: auto;
+            text-align: justify;
+        }
+        .role-title {
+            font-weight: 600;
+            margin-top: 5px;
+            color: #000;
+        }
+        ul.role-list, ul.skill-list {
+            margin: 5px 0 0 0;
+            padding-left: 20px;
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+        ul.role-list li, ul.skill-list li {
+            list-style-type: disc;
+            margin-bottom: 3px;
+            word-wrap: break-word;
+            hyphens: auto;
+            color: #000;
+        }
+        @media print {
+            body {
+                background: #fff;
+            }
+           
+            .form-section, .stats, #notification, button {
+                display: none;
+            }
+           
+            .preview-wrapper {
+                box-shadow: none;
+                margin: 0;
+                width: 794px;
+                min-height: 1123px;
+                padding: 96px;
+                border-radius: 0;
+            }
+           
+            .container {
+                display: block;
+            }
+           
+            .preview-section {
+                display: block;
+            }
+            .cv-content p, .cv-content li, .cv-content span, .cv-content div {
+                letter-spacing: 0.01px;
+            }
+            
+            /* Ensure all text is black in print */
+            .cv-header h2, .cv-header h3, .cv-header .details-line,
+            .cv-section h3, .cv-item-header, .cv-item-subtitle,
+            .cv-item-description, .role-title, ul.role-list li, ul.skill-list li {
+                color: #000 !important;
+            }
+            
+            /* Page break control */
+            .page-break {
+                page-break-before: always;
+            }
+            
+            /* Ensure no text gets cut off */
+            .cv-section, .cv-item {
+                page-break-inside: avoid;
+                break-inside: avoid;
+            }
+        }
+        #notification {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--success);
+            color: #fff;
+            padding: 15px 25px;
+            border-radius: 8px;
+            opacity: 0;
+            transition: var(--transition);
+            z-index: 1000;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        #notification.show {
+            opacity: 1;
+            transform: translateY(-10px);
+        }
+        
+        /* Mobile-specific styles */
+        .mobile-download-btn {
+            display: none;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            margin-bottom: 20px;
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        
+        /* Mobile Responsive Styles */
+        @media (max-width: 1200px) {
+            .container {
+                flex-direction: column;
+                align-items: center;
+            }
+           
+            .form-section, .preview-section {
+                width: 100%;
+                max-width: 100%;
+            }
+           
+            .preview-wrapper {
+                width: 100%;
+                min-height: auto;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+           
+            h1 {
+                font-size: 2rem;
+            }
+           
+            .form-section, .preview-section {
+                padding: 20px;
+            }
+           
+            .preview-wrapper {
+                padding: 56px; /* Adjusted for smaller screens */
+            }
+           
+            .cv-header h2 {
+                font-size: 22px;
+            }
+           
+            .cv-header h3 {
+                font-size: 16px;
+            }
+           
+            .cv-item-header {
+                flex-direction: column;
+            }
+            
+            /* Show mobile download button */
+            .mobile-download-btn {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 10px;
+            }
+            
+            /* Hide desktop download button in stats section on mobile */
+            .stats #downloadPDF {
+                display: none;
+            }
+            
+            /* Make text inputs and textareas more mobile-friendly */
+            input, textarea {
+                font-size: 16px; /* Prevents zoom on iOS */
+                padding: 16px;
+            }
+            
+            /* Increase spacing for better touch targets */
+            .form-group {
+                margin-bottom: 25px;
+            }
+            
+            /* Make form sections more spacious */
+            .experience-item, .education-item, .referee-item {
+                padding: 20px;
+                margin-bottom: 20px;
+            }
+            
+            /* Adjust button sizes for mobile */
+            button {
+                padding: 14px 20px;
+                font-size: 16px;
+            }
+            
+            .remove-btn {
+                padding: 10px 14px;
+                font-size: 14px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            
+            .form-section, .preview-section {
+                padding: 15px;
+            }
+            
+            .preview-wrapper {
+                padding: 40px;
+            }
+            
+            .cv-header h2 {
+                font-size: 20px;
+            }
+            
+            .cv-header h3 {
+                font-size: 16px;
+            }
+            
+            .cv-header .details-line {
+                font-size: 12px;
+            }
+            
+            .cv-section h3 {
+                font-size: 14px;
+            }
+        }
+
+        .experience-item, .education-item, .referee-item {
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            background: var(--light);
+            border-left: 4px solid var(--primary);
+            transition: var(--transition);
+            animation: fadeIn 0.5s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .color-accent {
+            color: var(--accent);
+        }
+        .input-group {
+            position: relative;
+            margin-bottom: 20px;
+        }
+        .input-group i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+        }
+        .input-group input, .input-group textarea {
+            padding-left: 45px;
+        }
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            margin-left: 5px;
+            color: var(--primary-light);
+        }
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 200px;
+            background-color: var(--dark);
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 8px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -100px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 0.85rem;
+            font-weight: normal;
+        }
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+        .progress-indicator {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+            gap: 10px;
+        }
+        .progress-step {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--light-gray);
+            transition: var(--transition);
+        }
+        .progress-step.active {
+            background: var(--primary);
+            transform: scale(1.2);
+        }
+        
+        /* Page break control for multi-page CVs */
+        .page-break-control {
+            page-break-before: always;
+        }
+        
+        /* Ensure text doesn't get cut off at page breaks */
+        .avoid-break {
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+    </style>
+</head>
+<body>
+    <h1>CV Builder <span class="color-accent"><i class="fas fa-magic"></i></span></h1>
+    <div class="container">
+        <!-- Form Section -->
+        <div class="form-section">
+            <!-- Mobile Download Button - visible only on mobile -->
+            <button id="mobileDownloadPDF" class="mobile-download-btn">
+                <i class="fas fa-download"></i> Generate CV
+            </button>
+            
+            <div class="progress-indicator">
+                <div class="progress-step active"></div>
+                <div class="progress-step"></div>
+                <div class="progress-step"></div>
+                <div class="progress-step"></div>
+            </div>
+           
+            <div class="form-group">
+                <label for="fullName">Full Name <span class="tooltip"><i class="fas fa-info-circle"></i><span class="tooltiptext">Enter your full name as you'd like it to appear on your CV</span></span></label>
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input id="fullName" placeholder="Your full name">
+                </div>
+            </div>
+           
+            <div class="form-group">
+                <label for="jobTitle">Job Title</label>
+                <div class="input-group">
+                    <i class="fas fa-briefcase"></i>
+                    <input id="jobTitle" placeholder="Professional title">
+                </div>
+            </div>
+           
+            <div class="form-group">
+                <label for="email">Email</label>
+                <div class="input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input id="email" placeholder="email@example.com">
+                </div>
+            </div>
+           
+            <div class="form-group">
+                <label for="phone">Phone</label>
+                <div class="input-group">
+                    <i class="fas fa-phone"></i>
+                    <input id="phone" placeholder="+254 ...">
+                </div>
+            </div>
+           
+            <div class="form-group">
+                <label for="location">Location</label>
+                <div class="input-group">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <input id="location" placeholder="City, Country">
+                </div>
+            </div>
+           
+            <div class="form-group">
+                <label for="summary">Professional Summary</label>
+                <textarea id="summary" rows="4"></textarea>
+            </div>
+           
+            <div class="form-group">
+                <label for="skills">Skills (one per line)</label>
+                <textarea id="skills" placeholder="e.g. Data Entry&#10;Driving" rows="4"></textarea>
+            </div>
+            <hr>
+           
+            <h3><i class="fas fa-briefcase"></i> Experience</h3>
+            <div id="experience-container"></div>
+            <button id="add-experience"><i class="fas fa-plus"></i> Add Experience</button>
+            <hr>
+           
+            <h3><i class="fas fa-graduation-cap"></i> Education</h3>
+            <div id="education-container"></div>
+            <button id="add-education"><i class="fas fa-plus"></i> Add Education</button>
+            <hr>
+           
+            <h3><i class="fas fa-user-check"></i> Referees</h3>
+            <div id="referees-container"></div>
+            <button id="add-referee"><i class="fas fa-plus"></i> Add Referee</button>
+            <div class="stats">
+                <p><i class="fas fa-file-word"></i> Word Count: <span id="wordCount">0</span></p>
+                <p><i class="fas fa-calculator"></i> Total Cost: <span id="totalCost">Ksh 0</span></p>
+                <button id="downloadPDF"><i class="fas fa-download"></i> Download PDF</button>
+            </div>
+        </div>
+        <!-- Preview Section -->
+        <div class="preview-section">
+            <div id="cvPreview" class="preview-wrapper">
+                <div class="cv-content">
+                    <div class="cv-header">
+                        <h2 id="previewName">Your Name</h2>
+                        <h3 id="previewTitle">Professional Title</h3>
+                        <p class="details-line">
+                            <span id="previewEmail">email@example.com</span> |
+                            <span id="previewPhone">+254...</span> |
+                            <span id="previewLocation">City, Country</span>
+                        </p>
+                    </div>
+                    <div class="cv-section">
+                        <h3>PROFESSIONAL SUMMARY</h3>
+                        <p id="previewSummary">Your summary appears here.</p>
+                    </div>
+                   
+                    <div class="cv-section">
+                        <h3>WORK EXPERIENCE</h3>
+                        <div id="previewExperience"></div>
+                    </div>
+                   
+                    <div class="cv-section">
+                        <h3>EDUCATION</h3>
+                        <div id="previewEducation"></div>
+                    </div>
+                   
+                    <div class="cv-section">
+                        <h3>ADDITIONAL SKILLS</h3>
+                        <ul id="previewSkills" class="skill-list">
+                            <li>Example Skill</li>
+                        </ul>
+                    </div>
+                   
+                    <div class="cv-section">
+                        <h3>REFEREES</h3>
+                        <div id="previewReferees"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="notification">
+        <i class="fas fa-check-circle"></i>
+        <span>CV downloaded successfully!</span>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+    const $ = id => document.getElementById(id);
+    const f = {
+        name: $("fullName"),
+        title: $("jobTitle"),
+        email: $("email"),
+        phone: $("phone"),
+        loc: $("location"),
+        summary: $("summary"),
+        skills: $("skills"),
+        exp: $("experience-container"),
+        edu: $("education-container"),
+        ref: $("referees-container")
+    };
+    const p = {
+        name: $("previewName"),
+        title: $("previewTitle"),
+        email: $("previewEmail"),
+        phone: $("previewPhone"),
+        loc: $("previewLocation"),
+        summary: $("previewSummary"),
+        exp: $("previewExperience"),
+        edu: $("previewEducation"),
+        skills: $("previewSkills"),
+        ref: $("previewReferees")
+    };
+    const wc = $("wordCount"), tc = $("totalCost"), note = $("notification");
+    
+    function noteMsg(m) {
+        note.querySelector("span").textContent = m;
+        note.classList.add("show");
+        setTimeout(() => note.classList.remove("show"), 3000);
+    }
+    
+    function calc() {
+        // Get all text content from form fields
+        let allText = "";
+        
+        // Basic fields
+        allText += f.name.value + " ";
+        allText += f.title.value + " ";
+        allText += f.email.value + " ";
+        allText += f.phone.value + " ";
+        allText += f.loc.value + " ";
+        allText += f.summary.value + " ";
+        
+        // Skills (each skill is a word)
+        const skills = f.skills.value.split('\n');
+        skills.forEach(skill => {
+            allText += skill + " ";
+        });
+        
+        // Experience fields
+        document.querySelectorAll(".experience-item").forEach(item => {
+            allText += item.querySelector(".exp-title").value + " ";
+            allText += item.querySelector(".exp-company").value + " ";
+            allText += item.querySelector(".exp-start").value + " ";
+            allText += item.querySelector(".exp-end").value + " ";
+            allText += item.querySelector(".exp-roles").value + " ";
+        });
+        
+        // Education fields
+        document.querySelectorAll(".education-item").forEach(item => {
+            allText += item.querySelector(".edu-institution").value + " ";
+            allText += item.querySelector(".edu-duration").value + " ";
+            allText += item.querySelector(".edu-degree").value + " ";
+            allText += item.querySelector(".edu-description").value + " ";
+        });
+        
+        // Referee fields
+        document.querySelectorAll(".referee-item").forEach(item => {
+            allText += item.querySelector(".ref-name").value + " ";
+            allText += item.querySelector(".ref-position").value + " ";
+            allText += item.querySelector(".ref-company").value + " ";
+            allText += item.querySelector(".ref-contact").value + " ";
+        });
+        
+        // Count words (split by whitespace and filter out empty strings)
+        const words = allText.trim().split(/\s+/).filter(word => word.length > 0);
+        const wordCount = words.length;
+        
+        wc.textContent = wordCount;
+        
+        // Calculate cost - Ksh 50 per 100 words, rounded up
+        const cost = Math.ceil(wordCount / 300) * 50;
+        tc.textContent = "Ksh " + cost;
+    }
+    
+    function getFormData() {
+        const personal_info = {
+            full_name: f.name.value,
+            job_title: f.title.value,
+            email: f.email.value,
+            phone: f.phone.value,
+            location: f.loc.value
+        };
+        
+        const skills = (f.skills.value || "").split(/\n/).map(x => x.trim()).filter(Boolean);
+        
+        const experience = [];
+        document.querySelectorAll(".experience-item").forEach(it => {
+            experience.push({
+                title: it.querySelector(".exp-title").value,
+                company: it.querySelector(".exp-company").value,
+                start_date: it.querySelector(".exp-start").value,
+                end_date: it.querySelector(".exp-end").value,
+                roles: it.querySelector(".exp-roles").value
+            });
+        });
+        
+        const education = [];
+        document.querySelectorAll(".education-item").forEach(it => {
+            education.push({
+                institution: it.querySelector(".edu-institution").value,
+                duration: it.querySelector(".edu-duration").value,
+                degree: it.querySelector(".edu-degree").value,
+                description: it.querySelector(".edu-description").value
+            });
+        });
+        
+        const referees = [];
+        document.querySelectorAll(".referee-item").forEach(it => {
+            referees.push({
+                name: it.querySelector(".ref-name").value,
+                position: it.querySelector(".ref-position").value,
+                company: it.querySelector(".ref-company").value,
+                contact: it.querySelector(".ref-contact").value
+            });
+        });
+        
+        return {
+            personal_info,
+            summary: f.summary.value,
+            skills,
+            experience,
+            education,
+            referees
+        };
+    }
+    
+    function preview() {
+        const cvData = getFormData();
+        
+        // Update basic preview
+        p.name.textContent = cvData.personal_info.full_name || "Your Name";
+        p.title.textContent = cvData.personal_info.job_title || "Professional Title";
+        p.email.textContent = cvData.personal_info.email || "email@example.com";
+        p.phone.textContent = cvData.personal_info.phone || "+254...";
+        p.loc.textContent = cvData.personal_info.location || "City, Country";
+        p.summary.textContent = cvData.summary || "Your summary appears here.";
+        
+        // Update skills
+        const sk = cvData.skills;
+        p.skills.innerHTML = sk.length ? sk.map(x => "<li>" + x + "</li>").join("") : "<li>Your skills will appear here.</li>";
+        
+        // Update experience
+        p.exp.innerHTML = "";
+        cvData.experience.forEach(exp => {
+            if (exp.title || exp.company) {
+                const div = document.createElement("div");
+                div.className = "cv-item avoid-break";
+                const roles = exp.roles ? exp.roles.split("\n").map(x => x.trim()).filter(Boolean) : [];
+                div.innerHTML = `
+                    <div class="cv-item-header">
+                        <div>${exp.company || "Company"}</div>
+                        <div>${exp.start_date || ""} – ${exp.end_date || ""}</div>
+                    </div>
+                    <div class="cv-item-subtitle">${exp.title || ""}</div>
+                    ${roles.length ? `<div class="role-title">Roles & Responsibilities</div>
+                    <ul class="role-list">${roles.map(l => "<li>" + l + "</li>").join("")}</ul>` : ''}
+                `;
+                p.exp.appendChild(div);
+            }
+        });
+        
+        // Update education
+        p.edu.innerHTML = "";
+        cvData.education.forEach(edu => {
+            if (edu.institution || edu.degree) {
+                const div = document.createElement("div");
+                div.className = "cv-item avoid-break";
+                div.innerHTML = `
+                    <div class="cv-item-header">
+                        <div>${edu.institution || "Institution"}</div>
+                        <div>${edu.duration || ""}</div>
+                    </div>
+                    <div class="cv-item-subtitle">${edu.degree || ""}</div>
+                    <div class="cv-item-description">${edu.description || ""}</div>
+                `;
+                p.edu.appendChild(div);
+            }
+        });
+        
+        // Update referees
+        p.ref.innerHTML = "";
+        cvData.referees.forEach(ref => {
+            if (ref.name || ref.position || ref.contact) {
+                const div = document.createElement("div");
+                div.className = "cv-item avoid-break";
+                div.innerHTML = `
+                    <div class="cv-item-subtitle">${ref.name || ""}</div>
+                    <div class="cv-item-description">${ref.position || ""}, ${ref.company || ""}</div>
+                    <div class="cv-item-description">${ref.contact || ""}</div>
+                `;
+                p.ref.appendChild(div);
+            }
+        });
+        
+        // Update progress indicator
+        const progressSteps = document.querySelectorAll('.progress-step');
+        const filledInputs = document.querySelectorAll('input:not([placeholder]), textarea:not([placeholder])').length;
+        const activeStep = Math.min(Math.floor(filledInputs / 5), 3);
+        
+        progressSteps.forEach((step, index) => {
+            if (index <= activeStep) {
+                step.classList.add('active');
+            } else {
+                step.classList.remove('active');
+            }
+        });
+    }
+    
+    function add(type) {
+        let html = "";
+        if (type === "exp") {
+            html = `
+                <div class="experience-item">
+                    <button type="button" class="remove-btn"><i class="fas fa-trash"></i> Remove</button>
+                    <input class="exp-title" placeholder="Job Title">
+                    <input class="exp-company" placeholder="Company Name">
+                    <input class="exp-start" placeholder="Start Date">
+                    <input class="exp-end" placeholder="End Date">
+                    <textarea class="exp-roles" placeholder="Roles & Responsibilities (one per line)"></textarea>
+                </div>
+            `;
+        }
+        if (type === "edu") {
+            html = `
+                <div class="education-item">
+                    <button type="button" class="remove-btn"><i class="fas fa-trash"></i> Remove</button>
+                    <input class="edu-institution" placeholder="Institution">
+                    <input class="edu-duration" placeholder="Duration">
+                    <input class="edu-degree" placeholder="Degree/Certificate">
+                    <textarea class="edu-description" placeholder="Additional Details"></textarea>
+                </div>
+            `;
+        }
+        if (type === "ref") {
+            html = `
+                <div class="referee-item">
+                    <button type="button" class="remove-btn"><i class="fas fa-trash"></i> Remove</button>
+                    <input class="ref-name" placeholder="Referee Name">
+                    <input class="ref-position" placeholder="Position">
+                    <input class="ref-company" placeholder="Company">
+                    <textarea class="ref-contact" placeholder="Contact Info"></textarea>
+                </div>
+            `;
+        }
+        (type === "exp" ? f.exp : type === "edu" ? f.edu : f.ref).insertAdjacentHTML("beforeend", html);
+    }
+    
+    document.addEventListener("input", () => { 
+        preview(); 
+        calc(); 
+    });
+    
+    document.addEventListener("click", e => {
+        if (e.target.id === "add-experience") add("exp");
+        if (e.target.id === "add-education") add("edu");
+        if (e.target.id === "add-referee") add("ref");
+        if (e.target.classList.contains("remove-btn")) {
+            e.target.parentElement.remove();
+            preview();
+            calc();
+        }
+    });
+    
+    // Function to handle PDF download
+    async function downloadPDF() {
+        const cvData = getFormData();
+        const name = (cvData.personal_info.full_name || "CV").replace(/[^a-zA-Z0-9]/g, "_");
+        
+        // Show loading state
+        const originalText = $("downloadPDF").innerHTML;
+        $("downloadPDF").innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generating PDF...';
+        $("downloadPDF").disabled = true;
+        
+        // Also update mobile button if it exists
+        const mobileBtn = $("mobileDownloadPDF");
+        if (mobileBtn) {
+            mobileBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generating PDF...';
+            mobileBtn.disabled = true;
+        }
+        
+        try {
+            const response = await fetch('/download-pdf', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(cvData)
+            });
+            
+            if (response.ok) {
+                const blob = await response.blob();
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.style.display = 'none';
+                a.href = url;
+                a.download = `${name}_Resume.pdf`;
+                document.body.appendChild(a);
+                a.click();
+                window.URL.revokeObjectURL(url);
+                document.body.removeChild(a);
+                
+                noteMsg("CV downloaded successfully!");
+            } else {
+                const error = await response.json();
+                noteMsg("Error: " + (error.error || "Failed to generate PDF"));
+            }
+        } catch (error) {
+            noteMsg("Error generating PDF. Please try again.");
+            console.error("PDF generation failed:", error);
+        } finally {
+            // Reset buttons
+            $("downloadPDF").innerHTML = originalText;
+            $("downloadPDF").disabled = false;
+            
+            if (mobileBtn) {
+                mobileBtn.innerHTML = '<i class="fas fa-download"></i> Generate CV';
+                mobileBtn.disabled = false;
+            }
+        }
+    }
+    
+    // Attach download function to both buttons
+    $("downloadPDF").addEventListener("click", downloadPDF);
+    $("mobileDownloadPDF").addEventListener("click", downloadPDF);
+    
+    // Initialize with one empty item for each section
+    add("exp");
+    add("edu");
+    add("ref");
+    preview();
+    calc();
+});
+    </script>
+</body>
+</html>

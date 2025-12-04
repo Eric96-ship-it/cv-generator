@@ -1,0 +1,197 @@
+{% extends "base.html" %}
+
+{% block title %}Create CV - CV Generator{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1><i class="fas fa-plus-circle"></i> Create New CV</h1>
+    
+    <form method="POST" class="mt-4">
+        <!-- Basic Information -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">Basic Information</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="title" class="form-label">CV Title</label>
+                        <input type="text" class="form-control" id="title" name="title" value="My CV" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="full_name" class="form-label">Full Name *</label>
+                        <input type="text" class="form-control" id="full_name" name="full_name" required>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="email" class="form-label">Email *</label>
+                        <input type="email" class="form-control" id="email" name="email" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="phone" class="form-label">Phone</label>
+                        <input type="tel" class="form-control" id="phone" name="phone">
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label for="address" class="form-label">Address</label>
+                    <textarea class="form-control" id="address" name="address" rows="2"></textarea>
+                </div>
+                <div class="mb-3">
+                    <label for="summary" class="form-label">Professional Summary</label>
+                    <textarea class="form-control" id="summary" name="summary" rows="4" 
+                              placeholder="Brief overview of your professional background..."></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Education -->
+        <div class="card mb-4">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Education</h5>
+                <button type="button" class="btn btn-sm btn-outline-primary" onclick="addEducation()">
+                    <i class="fas fa-plus"></i> Add Education
+                </button>
+            </div>
+            <div class="card-body" id="education-container">
+                <div class="education-item border-bottom pb-3 mb-3">
+                    <div class="row">
+                        <div class="col-md-6 mb-2">
+                            <input type="text" class="form-control" name="education_0_institution" 
+                                   placeholder="Institution" required>
+                        </div>
+                        <div class="col-md-6 mb-2">
+                            <input type="text" class="form-control" name="education_0_degree" 
+                                   placeholder="Degree" required>
+                        </div>
+                        <div class="col-md-6 mb-2">
+                            <input type="text" class="form-control" name="education_0_year" 
+                                   placeholder="Year (e.g., 2018-2022)">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Experience -->
+        <div class="card mb-4">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Work Experience</h5>
+                <button type="button" class="btn btn-sm btn-outline-primary" onclick="addExperience()">
+                    <i class="fas fa-plus"></i> Add Experience
+                </button>
+            </div>
+            <div class="card-body" id="experience-container">
+                <div class="experience-item border-bottom pb-3 mb-3">
+                    <div class="row">
+                        <div class="col-md-6 mb-2">
+                            <input type="text" class="form-control" name="experience_0_company" 
+                                   placeholder="Company" required>
+                        </div>
+                        <div class="col-md-6 mb-2">
+                            <input type="text" class="form-control" name="experience_0_position" 
+                                   placeholder="Position" required>
+                        </div>
+                        <div class="col-md-6 mb-2">
+                            <input type="text" class="form-control" name="experience_0_duration" 
+                                   placeholder="Duration (e.g., Jan 2020 - Present)">
+                        </div>
+                        <div class="col-12 mb-2">
+                            <textarea class="form-control" name="experience_0_description" 
+                                      placeholder="Job description..." rows="2"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Skills -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">Skills</h5>
+            </div>
+            <div class="card-body">
+                <textarea class="form-control" name="skills" 
+                          placeholder="Enter skills separated by commas (e.g., Python, JavaScript, Project Management)"
+                          rows="3"></textarea>
+            </div>
+        </div>
+
+        <div class="d-grid gap-2">
+            <button type="submit" class="btn btn-success btn-lg">
+                <i class="fas fa-save"></i> Save CV
+            </button>
+            <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">
+                <i class="fas fa-times"></i> Cancel
+            </a>
+        </div>
+    </form>
+</div>
+
+<script>
+let educationCount = 1;
+let experienceCount = 1;
+
+function addEducation() {
+    const container = document.getElementById('education-container');
+    const newItem = document.createElement('div');
+    newItem.className = 'education-item border-bottom pb-3 mb-3';
+    newItem.innerHTML = `
+        <div class="row">
+            <div class="col-md-6 mb-2">
+                <input type="text" class="form-control" name="education_${educationCount}_institution" 
+                       placeholder="Institution" required>
+            </div>
+            <div class="col-md-6 mb-2">
+                <input type="text" class="form-control" name="education_${educationCount}_degree" 
+                       placeholder="Degree" required>
+            </div>
+            <div class="col-md-6 mb-2">
+                <input type="text" class="form-control" name="education_${educationCount}_year" 
+                       placeholder="Year (e.g., 2018-2022)">
+            </div>
+            <div class="col-md-6 mb-2">
+                <button type="button" class="btn btn-sm btn-outline-danger mt-2" onclick="this.parentElement.parentElement.parentElement.remove()">
+                    <i class="fas fa-trash"></i> Remove
+                </button>
+            </div>
+        </div>
+    `;
+    container.appendChild(newItem);
+    educationCount++;
+}
+
+function addExperience() {
+    const container = document.getElementById('experience-container');
+    const newItem = document.createElement('div');
+    newItem.className = 'experience-item border-bottom pb-3 mb-3';
+    newItem.innerHTML = `
+        <div class="row">
+            <div class="col-md-6 mb-2">
+                <input type="text" class="form-control" name="experience_${experienceCount}_company" 
+                       placeholder="Company" required>
+            </div>
+            <div class="col-md-6 mb-2">
+                <input type="text" class="form-control" name="experience_${experienceCount}_position" 
+                       placeholder="Position" required>
+            </div>
+            <div class="col-md-6 mb-2">
+                <input type="text" class="form-control" name="experience_${experienceCount}_duration" 
+                       placeholder="Duration (e.g., Jan 2020 - Present)">
+            </div>
+            <div class="col-12 mb-2">
+                <textarea class="form-control" name="experience_${experienceCount}_description" 
+                          placeholder="Job description..." rows="2"></textarea>
+            </div>
+            <div class="col-12">
+                <button type="button" class="btn btn-sm btn-outline-danger" onclick="this.parentElement.parentElement.parentElement.remove()">
+                    <i class="fas fa-trash"></i> Remove
+                </button>
+            </div>
+        </div>
+    `;
+    container.appendChild(newItem);
+    experienceCount++;
+}
+</script>
+{% endblock %}

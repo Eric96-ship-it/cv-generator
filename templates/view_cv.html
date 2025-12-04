@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}{{ cv.title }} - CV Generator{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>{{ cv.title }}</h1>
+        <div>
+            <a href="{{ url_for('edit_cv', cv_id=cv.id) }}" class="btn btn-outline-primary">
+                <i class="fas fa-edit"></i> Edit
+            </a>
+            <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary">
+                <i class="fas fa-arrow-left"></i> Back
+            </a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <!-- Header -->
+            <div class="text-center mb-4">
+                <h2>{{ cv.full_name }}</h2>
+                <p class="lead">{{ cv.email }} | {{ cv.phone }}</p>
+                {% if cv.address %}
+                <p>{{ cv.address }}</p>
+                {% endif %}
+            </div>
+
+            <!-- Summary -->
+            {% if cv.summary %}
+            <div class="mb-4">
+                <h4 class="border-bottom pb-2">Professional Summary</h4>
+                <p>{{ cv.summary }}</p>
+            </div>
+            {% endif %}
+
+            <!-- Education -->
+            {% if cv.education_data %}
+            <div class="mb-4">
+                <h4 class="border-bottom pb-2">Education</h4>
+                {% for edu in cv.education_data %}
+                <div class="mb-3">
+                    <h5>{{ edu.institution }}</h5>
+                    <p class="mb-1"><strong>{{ edu.degree }}</strong></p>
+                    {% if edu.year %}<p class="text-muted">{{ edu.year }}</p>{% endif %}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <!-- Experience -->
+            {% if cv.experience_data %}
+            <div class="mb-4">
+                <h4 class="border-bottom pb-2">Work Experience</h4>
+                {% for exp in cv.experience_data %}
+                <div class="mb-3">
+                    <h5>{{ exp.company }}</h5>
+                    <p class="mb-1"><strong>{{ exp.position }}</strong></p>
+                    {% if exp.duration %}<p class="text-muted">{{ exp.duration }}</p>{% endif %}
+                    {% if exp.description %}<p>{{ exp.description }}</p>{% endif %}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <!-- Skills -->
+            {% if cv.skills_data %}
+            <div class="mb-4">
+                <h4 class="border-bottom pb-2">Skills</h4>
+                <div class="d-flex flex-wrap gap-2">
+                    {% for skill in cv.skills_data %}
+                    <span class="badge bg-primary">{{ skill }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
